@@ -3,22 +3,17 @@
     class="hero"
     :class="{ 'hero--ready': heroReady, 'hero--photo-ready': heroPhotoReady }">
     <div class="hero__media">
-      <picture>
-        <source
-          type="image/avif"
-          srcset="/images/hero-forest-pylons.avif" />
-        <img
-          ref="heroPhotoRef"
-          class="hero__photo"
-          src="/images/hero-forest-fallback.jpg"
-          alt="Лес и опоры ЛЭП"
-          width="1920"
-          height="1080"
-          fetchpriority="high"
-          decoding="async"
-          @load="markHeroPhotoReady"
-          @error="markHeroPhotoReady" />
-      </picture>
+      <img
+        ref="heroPhotoRef"
+        class="hero__photo"
+        src="/images/hero-forest-pylons.jpg"
+        alt="Лес и опоры ЛЭП"
+        width="1920"
+        height="1080"
+        fetchpriority="high"
+        decoding="async"
+        @load="markHeroPhotoReady"
+        @error="markHeroPhotoReady" />
       <div
         class="hero__gradient"
         aria-hidden="true" />
@@ -75,7 +70,7 @@
 </template>
 
 <script lang="ts" setup>
-const HERO_AVIF = '/images/hero-forest-pylons.avif'
+const HERO_IMAGE = '/images/hero-forest-pylons.jpg'
 
 const heroReady = ref(false)
 const heroPhotoReady = ref(false)
@@ -90,8 +85,8 @@ useHead({
     {
       rel: 'preload',
       as: 'image',
-      href: HERO_AVIF,
-      type: 'image/avif',
+      href: HERO_IMAGE,
+      type: 'image/jpeg',
       fetchpriority: 'high',
     } as Record<string, string>,
   ],
@@ -103,7 +98,6 @@ onMounted(() => {
     markHeroPhotoReady()
   }
 
-  // Если load уже прошёл до гидрации — всё равно показать фото
   window.setTimeout(() => {
     markHeroPhotoReady()
   }, 1200)
@@ -153,16 +147,10 @@ onMounted(() => {
   align-items: flex-end;
 }
 
-.hero__media > picture {
+.hero__photo {
   position: absolute;
   inset: 0;
   z-index: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.hero__photo {
   display: block;
   width: 100%;
   height: 100%;
@@ -172,10 +160,6 @@ onMounted(() => {
   transform: scale(1);
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
-}
-
-.hero--photo-ready .hero__photo {
-  transform: scale(1);
 }
 
 @media (hover: hover) and (pointer: fine) {
