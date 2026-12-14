@@ -3,16 +3,22 @@
     class="hero"
     :class="{ 'hero--ready': heroReady, 'hero--photo-ready': heroPhotoReady }">
     <div class="hero__media">
-      <img
-        ref="heroPhotoRef"
-        class="hero__photo"
-        :src="heroImage"
-        alt="Лес и опоры ЛЭП"
-        width="1920"
-        height="1080"
-        fetchpriority="high"
-        decoding="async"
-        @load="heroPhotoReady = true" />
+      <picture>
+        <source
+          type="image/avif"
+          srcset="/images/hero-forest-pylons.avif" />
+        <img
+          ref="heroPhotoRef"
+          class="hero__photo"
+          src="/images/hero-forest-fallback.jpg"
+          alt="Лес и опоры ЛЭП"
+          width="1920"
+          height="1080"
+          fetchpriority="high"
+          decoding="async"
+          @load="markHeroPhotoReady"
+          @error="markHeroPhotoReady" />
+      </picture>
       <div
         class="hero__gradient"
         aria-hidden="true" />
@@ -69,18 +75,22 @@
 </template>
 
 <script lang="ts" setup>
-import heroImage from '~/assets/images/hero-forest-pylons.avif'
+const HERO_AVIF = '/images/hero-forest-pylons.avif'
 
 const heroReady = ref(false)
 const heroPhotoReady = ref(false)
 const heroPhotoRef = ref<HTMLImageElement | null>(null)
+
+const markHeroPhotoReady = () => {
+  heroPhotoReady.value = true
+}
 
 useHead({
   link: [
     {
       rel: 'preload',
       as: 'image',
-      href: heroImage,
+      href: HERO_AVIF,
       type: 'image/avif',
       fetchpriority: 'high',
     } as Record<string, string>,
@@ -88,9 +98,15 @@ useHead({
 })
 
 onMounted(() => {
-  if (heroPhotoRef.value?.complete && heroPhotoRef.value.naturalWidth > 0) {
-    heroPhotoReady.value = true
+  const img = heroPhotoRef.value
+  if (img?.complete) {
+    markHeroPhotoReady()
   }
+
+  // Если load уже прошёл до гидрации — всё равно показать фото
+  window.setTimeout(() => {
+    markHeroPhotoReady()
+  }, 1200)
 
   requestAnimationFrame(() => {
     heroReady.value = true
@@ -137,28 +153,29 @@ onMounted(() => {
   align-items: flex-end;
 }
 
-.hero__photo {
+.hero__media > picture {
   position: absolute;
   inset: 0;
   z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__photo {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  opacity: 0;
-  transform: scale(1.04);
-  transition:
-    opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
 .hero--photo-ready .hero__photo {
-  opacity: 1;
   transform: scale(1);
-  transition:
-    opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) and (pointer: fine) {
