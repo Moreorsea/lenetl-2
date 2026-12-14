@@ -40,25 +40,41 @@
 
       <div class="equipment__content">
         <div class="equipment__media">
-          <Transition name="equipment-crossfade">
-            <NuxtImg
-              :key="activeItem.src"
-              class="equipment__image"
-              :src="activeItem.src"
-              :alt="activeItem.alt"
-              format="webp"
-              quality="90"
-              loading="eager"
-              preload />
-          </Transition>
+          <div class="equipment__media-frame">
+            <Transition name="equipment-crossfade">
+              <NuxtImg
+                :key="activeItem.src"
+                class="equipment__image"
+                :src="activeItem.src"
+                :alt="activeItem.alt"
+                format="webp"
+                quality="90"
+                loading="eager"
+                preload />
+            </Transition>
+          </div>
+
+          <div
+            class="equipment__info"
+            :class="{ 'equipment__info--open': infoOpen }">
+            <button
+              type="button"
+              class="equipment__info-btn"
+              :aria-expanded="infoOpen"
+              :aria-controls="`equipment-info-${activeIndex}`"
+              aria-label="Описание прибора"
+              @click.stop="infoOpen = !infoOpen"
+              @blur="onInfoBlur">
+              <span aria-hidden="true">i</span>
+            </button>
+            <p
+              :id="`equipment-info-${activeIndex}`"
+              role="tooltip"
+              class="equipment__info-tip">
+              {{ activeItem.description }}
+            </p>
+          </div>
         </div>
-        <Transition name="equipment-text-fade" mode="out-in">
-          <p
-            :key="activeItem.name"
-            class="equipment__description">
-            {{ activeItem.description }}
-          </p>
-        </Transition>
       </div>
     </div>
   </section>
@@ -143,8 +159,13 @@ const cards: EquipmentCard[] = [
 ];
 
 const activeIndex = ref(0);
+const infoOpen = ref(false);
 
 const activeItem = computed(() => cards[activeIndex.value] ?? cards[0]);
+
+watch(activeIndex, () => {
+  infoOpen.value = false;
+});
 
 const goPrev = () => {
   activeIndex.value = (activeIndex.value - 1 + cards.length) % cards.length;
@@ -152,6 +173,14 @@ const goPrev = () => {
 
 const goNext = () => {
   activeIndex.value = (activeIndex.value + 1) % cards.length;
+};
+
+const onInfoBlur = (event: FocusEvent) => {
+  const next = event.relatedTarget as Node | null;
+  const root = (event.currentTarget as HTMLElement | null)?.closest('.equipment__info');
+  if (!root || !next || !root.contains(next)) {
+    infoOpen.value = false;
+  }
 };
 
 onMounted(() => {
@@ -340,9 +369,14 @@ onMounted(() => {
 
 .equipment__media {
   position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+.equipment__media-frame {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   background: #fff;
-  aspect-ratio: 16 / 10;
 }
 
 .equipment__image {
@@ -356,12 +390,101 @@ onMounted(() => {
   background: #fff;
 }
 
-.equipment__description {
-  margin: 18px 0 0;
-  max-width: 52rem;
-  font-size: 1rem;
-  line-height: 1.65;
-  color: var(--lenet-text-muted);
+.equipment__info {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+}
+
+.equipment__info-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(13, 27, 42, 0.14);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--lenet-body-text);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(13, 27, 42, 0.1);
+  transition:
+    background 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--lenet-accent);
+    border-color: var(--lenet-accent);
+    color: #1a1a1a;
+    box-shadow: 0 6px 16px rgba(255, 183, 3, 0.35);
+    outline: none;
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.equipment__info-tip {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(320px, calc(100vw - 48px));
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0d1b2a;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.5;
+  box-shadow: 0 8px 20px rgba(13, 27, 42, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.4s;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    right: 12px;
+    width: 10px;
+    height: 10px;
+    background: #0d1b2a;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    transform: rotate(45deg);
+  }
+
+  @media (max-width: 900px) {
+    box-shadow: 0 4px 12px rgba(13, 27, 42, 0.12);
+  }
+}
+
+.equipment__info:hover .equipment__info-tip,
+.equipment__info:focus-within .equipment__info-tip,
+.equipment__info--open .equipment__info-tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition-delay: 0s, 0s, 0s;
 }
 
 .equipment-crossfade-enter-active,
@@ -379,16 +502,6 @@ onMounted(() => {
 
 .equipment-crossfade-enter-from,
 .equipment-crossfade-leave-to {
-  opacity: 0;
-}
-
-.equipment-text-fade-enter-active,
-.equipment-text-fade-leave-active {
-  transition: opacity 0.28s ease;
-}
-
-.equipment-text-fade-enter-from,
-.equipment-text-fade-leave-to {
   opacity: 0;
 }
 </style>

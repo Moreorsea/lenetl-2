@@ -1,92 +1,90 @@
 <template>
   <footer class="site-footer">
     <div class="site-footer__inner">
-    <nav class="site-footer__actions" aria-label="Быстрые действия">
-      <NuxtLink to="/#form" class="site-footer__action site-footer__action--lead">
-        Оставить заявку
-        <span aria-hidden="true">→</span>
-      </NuxtLink>
-      <div class="site-footer__actions-group">
-        <a
-          href="https://wa.me/79944182338"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="site-footer__action">
-          WhatsApp
-          <span aria-hidden="true">→</span>
-        </a>
-        <a
-          href="https://t.me/etl_spb"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="site-footer__action">
-          Telegram
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
-    </nav>
-
-    <div class="site-footer__main">
-      <section class="site-footer__section site-footer__section--contacts">
-        <div class="site-footer__section-head">
-          <p class="site-footer__heading">Контакты</p>
-          <span class="site-footer__dot" aria-hidden="true" />
-        </div>
-        <p class="site-footer__plain">Санкт-Петербург, Б. Сампсониевский пр., 29Б</p>
-        <a href="tel:+79944182338" class="site-footer__plain-link">+7 (994) 418-23-38</a>
-        <a href="mailto:lenetl@yandex.ru" class="site-footer__plain-link">lenetl@yandex.ru</a>
-        <a
-          href="https://yandex.ru/maps/-/CHGgJTJt"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="site-footer__action site-footer__action--inline">
-          Построить маршрут
-          <span aria-hidden="true">→</span>
-        </a>
-      </section>
-
-      <section class="site-footer__section site-footer__section--schedule">
-        <p class="site-footer__heading site-footer__heading--schedule">График работы</p>
-        <p class="site-footer__plain">Рабочие дни: 9:00 – 18:00</p>
-        <p class="site-footer__plain">Суббота, воскресенье: выходной</p>
-      </section>
-
-      <section class="site-footer__section site-footer__section--links">
-        <NuxtLink to="/services" class="site-footer__action site-footer__action--inline">
-          Прайс
-          <span aria-hidden="true">→</span>
-        </NuxtLink>
-        <NuxtLink to="/#equipment" class="site-footer__action site-footer__action--inline">
-          Оборудование
-          <span aria-hidden="true">→</span>
-        </NuxtLink>
-      </section>
-    </div>
-
-    <div class="site-footer__bottom">
-      <div class="site-footer__bottom-left">
-        <div class="site-footer__legal">
-          <p>© 2026 ЛенЭТЛ. Электротехническая лаборатория</p>
-        </div>
-        <p class="site-footer__brand">ЛенЭТЛ</p>
-        <p class="site-footer__credit">
-          Design &amp; Dev by
+      <div class="site-footer__main">
+        <section class="site-footer__section site-footer__section--contacts">
+          <div class="site-footer__section-head">
+            <p class="site-footer__heading">Контакты</p>
+            <span
+              class="site-footer__dot"
+              aria-hidden="true" />
+          </div>
+          <p class="site-footer__plain">Санкт-Петербург, Б. Сампсониевский пр., 29Б</p>
           <a
-            href="https://t.me/MoreOrSea"
-            target="_blank"
-            rel="noopener noreferrer">
-            MoreOrSea
+            href="tel:+79944182338"
+            class="site-footer__plain-link">
+            +7 (994) 418-23-38
           </a>
-          <span
-            class="site-footer__heart"
-            aria-hidden="true">♥</span>
-        </p>
+          <a
+            href="mailto:lenetl@yandex.ru"
+            class="site-footer__plain-link">
+            lenetl@yandex.ru
+          </a>
+          <div class="site-footer__messengers">
+            <a
+              href="https://wa.me/79944182338"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="site-footer__messenger site-footer__messenger--whatsapp">
+              <i
+                class="fab fa-whatsapp"
+                aria-hidden="true" />
+              WhatsApp
+            </a>
+            <a
+              href="https://t.me/etl_spb"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="site-footer__messenger site-footer__messenger--telegram">
+              <i
+                class="fab fa-telegram-plane"
+                aria-hidden="true" />
+              Telegram
+            </a>
+          </div>
+          <a
+            href="https://yandex.ru/maps/-/CHGgJTJt"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="site-footer__action site-footer__action--inline">
+            Построить маршрут
+            <span aria-hidden="true">→</span>
+          </a>
+        </section>
+
+        <section class="site-footer__section site-footer__section--schedule">
+          <p class="site-footer__heading site-footer__heading--schedule">График работы</p>
+          <p class="site-footer__plain">Рабочие дни: 9:00 – 18:00</p>
+          <p class="site-footer__plain">Суббота, воскресенье: выходной</p>
+        </section>
       </div>
-      <nav class="site-footer__bottom-links" aria-label="Правовая информация">
-        <NuxtLink to="/privacy-policy">Политика конфиденциальности</NuxtLink>
-        <NuxtLink to="/data-processing">Правила обработки данных</NuxtLink>
-      </nav>
-    </div>
+
+      <div class="site-footer__bottom">
+        <div class="site-footer__bottom-left">
+          <div class="site-footer__legal">
+            <p>© 2026 ЛенЭТЛ. Электротехническая лаборатория</p>
+          </div>
+          <p class="site-footer__brand">ЛенЭТЛ</p>
+          <p class="site-footer__credit">
+            Design &amp; Dev by
+            <a
+              href="https://t.me/MoreOrSea"
+              target="_blank"
+              rel="noopener noreferrer">
+              MoreOrSea
+            </a>
+            <span
+              class="site-footer__heart"
+              aria-hidden="true">♥</span>
+          </p>
+        </div>
+        <nav
+          class="site-footer__bottom-links"
+          aria-label="Правовая информация">
+          <NuxtLink to="/privacy-policy">Политика конфиденциальности</NuxtLink>
+          <NuxtLink to="/data-processing">Правила обработки данных</NuxtLink>
+        </nav>
+      </div>
     </div>
   </footer>
 </template>
@@ -106,7 +104,7 @@
 
     @media (min-width: 769px) {
       padding: 10px 20px 40px;
-      --footer-grid-columns: 1fr 1fr 1fr;
+      --footer-grid-columns: 1fr 1fr;
       --footer-grid-gap: 80px;
     }
 
@@ -115,32 +113,9 @@
     }
   }
 
-  &__actions,
   &__main,
   &__bottom {
     border-bottom: 1px solid var(--lenet-border-light);
-  }
-
-  &__actions {
-    padding: 14px 0 22px;
-
-    @media (min-width: 769px) {
-      display: grid;
-      grid-template-columns: var(--footer-grid-columns);
-      gap: var(--footer-grid-gap);
-      align-items: start;
-      padding: 16px 0 28px;
-    }
-  }
-
-  &__actions-group {
-    @media (min-width: 769px) {
-      grid-column: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 18px;
-    }
   }
 
   &__main {
@@ -166,20 +141,6 @@
         border-top: none;
       }
     }
-
-    &--schedule {
-      @media (min-width: 769px) {
-        padding-left: 0;
-      }
-    }
-
-    &--links {
-      @media (min-width: 769px) {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
   }
 
   &__action {
@@ -188,17 +149,13 @@
     justify-content: space-between;
     gap: 12px;
     width: 100%;
-    margin-bottom: 18px;
+    margin-bottom: 0;
     color: var(--lenet-light-text);
     font-size: 1.05rem;
     font-weight: 700;
     line-height: 1.3;
     text-decoration: none;
     transition: color 0.2s ease;
-
-    &:last-child {
-      margin-bottom: 0;
-    }
 
     span {
       display: inline-block;
@@ -215,37 +172,9 @@
       }
     }
 
-    &--lead {
-      @media (min-width: 769px) {
-        grid-column: 1;
-        width: auto;
-        margin-bottom: 0;
-        justify-content: flex-start;
-      }
-    }
-
     &--inline {
       margin-top: 16px;
-      margin-bottom: 0;
-
-      @media (min-width: 769px) {
-        margin-top: 0;
-      }
-    }
-
-    &--inline + &--inline {
-      margin-top: 14px;
-
-      @media (min-width: 769px) {
-        margin-top: 18px;
-      }
-    }
-  }
-
-  &__actions-group &__action {
-    @media (min-width: 769px) {
       width: auto;
-      margin-bottom: 0;
       justify-content: flex-start;
     }
   }
@@ -278,12 +207,6 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--lenet-light-text);
-
-    &--schedule {
-      @media (min-width: 769px) {
-        margin-bottom: 16px;
-      }
-    }
   }
 
   &__section-head &__heading {
@@ -306,6 +229,47 @@
 
     &:hover {
       color: var(--lenet-accent);
+    }
+  }
+
+  &__messengers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin: 12px 0 0;
+  }
+
+  &__messenger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 0;
+    color: var(--lenet-light-text);
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      color 0.2s ease,
+      transform 0.2s ease;
+
+    i {
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    &:hover {
+      transform: translateY(-1px);
+      color: #fff;
+    }
+
+    &--whatsapp i {
+      color: #25d366;
+    }
+
+    &--telegram i {
+      color: #2aabee;
     }
   }
 

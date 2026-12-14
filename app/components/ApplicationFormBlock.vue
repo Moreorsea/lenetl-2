@@ -389,7 +389,10 @@ const handleSubmit = async () => {
   @media (max-width: 900px) {
     display: block;
     min-height: auto;
-    padding: 16px 0 40px;
+    margin: 0 0 32px;
+    padding: 8px 0 24px;
+    overflow: visible;
+    background: #fff;
   }
 }
 
@@ -404,12 +407,7 @@ const handleSubmit = async () => {
   overflow: hidden;
 
   @media (max-width: 900px) {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    min-height: 0;
-    padding: 0;
-    pointer-events: none;
+    display: none;
   }
 }
 
@@ -419,13 +417,6 @@ const handleSubmit = async () => {
   object-fit: contain;
   object-position: center;
   display: block;
-
-  @media (max-width: 900px) {
-    object-fit: cover;
-    object-position: center;
-    filter: blur(12px);
-    transform: scale(1.08);
-  }
 }
 
 .form-page__content {
@@ -452,8 +443,15 @@ const handleSubmit = async () => {
   box-shadow: 0 18px 48px rgba(13, 27, 42, 0.12);
   border: 1px solid rgba(13, 27, 42, 0.06);
 
+  @media (max-width: 900px) {
+    max-width: none;
+    box-shadow: none;
+    border: none;
+    padding: 20px 0 8px;
+  }
+
   @media (max-width: 480px) {
-    padding: 24px 18px;
+    padding: 16px 0 4px;
   }
 
   &__header {
@@ -527,7 +525,7 @@ const handleSubmit = async () => {
 
     &--checkbox {
       flex-direction: row;
-      align-items: flex-start;
+      align-items: center;
       gap: 0.75rem;
       cursor: pointer;
       background: transparent;
@@ -712,7 +710,7 @@ const handleSubmit = async () => {
   &__checkbox {
     width: 20px;
     height: 20px;
-    margin-top: 2px;
+    margin-top: 0;
     cursor: pointer;
     appearance: none;
     -webkit-appearance: none;

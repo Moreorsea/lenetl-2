@@ -24,25 +24,14 @@
               :alt="slide.title"
               loading="lazy"
               decoding="async" />
-            <p class="home-services__desc">{{ slide.description }}</p>
           </div>
           <div class="home-services__body">
             <h3 class="home-services__name">{{ slide.title }}</h3>
           </div>
+          <p class="home-services__desc">{{ slide.description }}</p>
         </NuxtLink>
       </RevealOnScroll>
     </div>
-
-    <RevealOnScroll :delay="80">
-      <div class="home-services-section__cta">
-        <p class="home-services-section__cta-text">Все услуги и актуальные цены</p>
-        <NuxtLink
-          to="/services"
-          class="home-services-section__cta-btn">
-          Смотреть прайс
-        </NuxtLink>
-      </div>
-    </RevealOnScroll>
   </section>
 </template>
 
@@ -135,26 +124,21 @@ const homeSlides: HomeSlide[] = [
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
-  margin-bottom: 40px;
+  gap: 1px;
+  margin-bottom: 0;
   padding: 0;
   box-sizing: border-box;
+  background: rgba(13, 27, 42, 0.12);
 
   > :deep(.reveal) {
     min-width: 0;
     height: 100%;
-
-    &:not(:nth-child(3n)) {
-      border-right: 1px solid rgba(13, 27, 42, 0.12);
-    }
-
-    &:nth-child(-n + 3) {
-      border-bottom: 1px solid rgba(13, 27, 42, 0.12);
-    }
+    background: #fff;
   }
 }
 
 .home-services__card {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -167,10 +151,19 @@ const homeSlides: HomeSlide[] = [
 
   &:hover,
   &:focus-visible {
+    .home-services__image {
+      transform: scale(1.04);
+      filter: blur(5px);
+    }
+
     .home-services__desc {
       opacity: 1;
       transform: translateY(0);
       pointer-events: auto;
+    }
+
+    .home-services__body {
+      opacity: 0;
     }
   }
 }
@@ -190,11 +183,9 @@ const homeSlides: HomeSlide[] = [
   display: block;
   padding: 10px;
   box-sizing: border-box;
-  transition: transform 0.4s ease;
-
-  .home-services__card:hover & {
-    transform: scale(1.04);
-  }
+  transition:
+    transform 0.35s ease,
+    filter 0.35s ease;
 }
 
 .home-services__body {
@@ -202,6 +193,7 @@ const homeSlides: HomeSlide[] = [
   display: flex;
   flex-direction: column;
   flex: 1;
+  transition: opacity 0.45s ease;
 }
 
 .home-services__name {
@@ -214,110 +206,78 @@ const homeSlides: HomeSlide[] = [
 
 .home-services__desc {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  margin: 0;
-  padding: 10px 12px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(255, 255, 255, 0.98) 100%
-  );
-  font-size: 0.8rem;
-  line-height: 1.4;
-  color: var(--lenet-text-muted);
-  opacity: 0;
-  transform: translateY(10px);
-  pointer-events: none;
-  transition: opacity 0.28s ease, transform 0.28s ease;
-}
-
-.home-services-section__cta {
+  inset: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding-top: 8px;
-}
-
-.home-services-section__cta-text {
-  margin: 0;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--lenet-body-text);
-}
-
-.home-services-section__cta-btn {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  padding: 14px 28px;
-  background: var(--lenet-accent);
-  color: #1a1a1a;
-  text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-
-  &:hover {
-    filter: brightness(0.96);
-    box-shadow: 0 8px 20px rgba(255, 183, 3, 0.35);
-    transform: translateY(-1px);
-  }
+  margin: 0;
+  padding: 20px 18px;
+  background: rgba(255, 255, 255, 0.48);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--lenet-body-text);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
 }
 
 @media (max-width: 900px) {
   .home-services {
     grid-template-columns: 1fr;
+  }
 
-    > :deep(.reveal) {
-      border-right: none !important;
-      border-bottom: 1px solid rgba(13, 27, 42, 0.12);
+  .home-services__card {
+    &:hover,
+    &:focus-visible {
+      .home-services__image {
+        transform: none;
+        filter: none;
+      }
 
-      &:last-child {
-        border-bottom: none;
+      .home-services__body {
+        opacity: 1;
+      }
+
+      .home-services__desc {
+        transform: none;
       }
     }
   }
 
   .home-services__desc {
+    position: static;
+    inset: auto;
+    display: block;
+    z-index: auto;
+    order: 1;
+    padding: 0 14px 14px;
+    background: transparent;
+    text-align: left;
+    font-weight: 500;
+    color: var(--lenet-text-muted);
     opacity: 1;
     transform: none;
     pointer-events: auto;
   }
-}
 
-@media (max-width: 700px) {
-  .home-services-section__cta {
-    flex-direction: column;
-    align-items: stretch;
-    text-align: left;
+  .home-services__body {
+    order: 0;
   }
 
-  .home-services-section__cta-btn {
-    width: 100%;
+  .home-services__media {
+    order: -1;
   }
 }
 
 @media (min-width: 701px) and (max-width: 900px) {
   .home-services {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    > :deep(.reveal) {
-      border-right: none;
-      border-bottom: none;
-
-      &:not(:nth-child(2n)) {
-        border-right: 1px solid rgba(13, 27, 42, 0.12);
-      }
-
-      &:not(:nth-last-child(-n + 2)) {
-        border-bottom: 1px solid rgba(13, 27, 42, 0.12);
-      }
-    }
   }
 }
 </style>

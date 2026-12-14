@@ -37,7 +37,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="about__license">
-            Посмотреть лицензию № 06-68/ЭЛ-25
+            Посмотреть лицензию № 06-68/ЭЛ-25 · действует до 29.04.2028
             <span aria-hidden="true">→</span>
           </a>
         </div>

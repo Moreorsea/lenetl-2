@@ -4,8 +4,8 @@
       <NuxtLink
         class="logo"
         to="/">
-        <i class="fas fa-bolt"></i>
-        <h1>ЛенЭТЛ</h1>
+        <i class="fas fa-bolt" aria-hidden="true"></i>
+        <span class="logo__name">ЛенЭТЛ</span>
       </NuxtLink>
 
       <nav
@@ -67,7 +67,7 @@ const route = useRoute();
   margin-right: 10px;
 }
 
-.logo h1 {
+.logo__name {
   font-size: 1.8rem;
   font-weight: 800;
   color: var(--lenet-dark);
