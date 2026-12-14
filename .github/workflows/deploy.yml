@@ -95,8 +95,10 @@ jobs:
 
       - name: Pack build artifact
         run: |
+          test -f .output/public/images/hero-forest-pylons.jpg
           tar -czf deploy.tar.gz .output
           ls -lh deploy.tar.gz
+          tar -tzf deploy.tar.gz | grep -F 'images/hero-forest-pylons.jpg'
 
       - name: Upload and deploy on server
         uses: appleboy/scp-action@v0.1.7
@@ -107,6 +109,7 @@ jobs:
           port: ${{ secrets.SSH_PORT || 22 }}
           source: deploy.tar.gz
           target: ${{ secrets.DEPLOY_PATH }}
+          overwrite: true
           timeout: 30m
 
       - name: Activate release on server
@@ -123,8 +126,10 @@ jobs:
             export NVM_DIR="$HOME/.nvm"
             [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
             cd "${{ secrets.DEPLOY_PATH }}"
+            echo "==> DEPLOY_PATH=$(pwd)"
+            ls -la deploy.tar.gz
             git fetch origin master
             git checkout master 2>/dev/null || git checkout -b master
             git reset --hard origin/master
             chmod +x scripts/deploy-remote.sh
-            bash scripts/deploy-remote.sh "${{ secrets.DEPLOY_PATH }}"
+            bash scripts/deploy-remote.sh "$(pwd)"
